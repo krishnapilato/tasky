@@ -180,3 +180,7 @@ docs/decisions.md     why it is built this way
 ## History
 
 Tasky started in 2021 on Java 11 EE and MySQL and was set aside for work. Five years later it is back, rebuilt on current versions.
+
+## License
+
+All rights reserved — see LICENSE.

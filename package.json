@@ -24,7 +24,7 @@
     "stylelint-config-standard": "41.1.0"
   },
   "overrides": {
-    "minimatch": "11.0.5"
+    "minimatch": "11.0.12"
   },
   "dependencies": {
     "@alpinejs/csp": "3.17.6",

@@ -17,8 +17,7 @@ export const dateFromInput = value => {
     const match = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(value.trim());
     return match ? `${match[3]}-${match[2]}-${match[1]}` : `invalid:${value}`;
 };
-export const accountSchema = registering => v.strictObject({
-    name: registering ? trimmed(80, 'Enter your name.', 'Keep the name under 80 characters.') : v.optional(text()),
+export const accountSchema = v.strictObject({
     email,
     password
 }, UNREADABLE);

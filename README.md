@@ -2,9 +2,11 @@
 
 A small task list: sign in, add tasks with a due date and a priority, tick them off.
 
+> **Demo only:** Tasky uses sample data in an in-memory database. All data is reset when the app restarts. It is not designed or audited for production use; do not rely on it to store real or sensitive information.
+
 ![Java 27](https://img.shields.io/badge/Java-27-ED8B00?logo=openjdk&logoColor=white)
 ![Javalin 7](https://img.shields.io/badge/Javalin-7-0A66C2)
-![Maven](https://img.shields.io/badge/Maven-3.9%2B-C71A36?logo=apachemaven&logoColor=white)
+![Maven](https://img.shields.io/badge/Maven-3.10%2B-C71A36?logo=apachemaven&logoColor=white)
 ![H2](https://img.shields.io/badge/H2-in--memory-1F6FEB)
 ![Alpine.js](https://img.shields.io/badge/Alpine.js-CSP-8BC0D0?logo=alpinedotjs&logoColor=white)
 <br>
@@ -32,15 +34,17 @@ mvn package
 java -jar target/tasky.jar
 ```
 
-Open <http://localhost:8080> and click **Try the demo account**.
+Open <http://localhost:8080> and sign in with the demo account:
 
-- **Port:** set `PORT` to use another one.
+- **Email:** `demo@tasky.test`
+- **Password:** `plan-the-day-27`
+
 - **Data:** in memory, filled from [`seed.json`](src/main/resources/web/data/seed.json) at every start. A restart resets everything.
 - **Docker:** `docker build -t tasky .` then `docker run --rm -p 8080:8080 tasky`
 
 ## Features
 
-- Sign up, sign in, sign out
+- Sign in to the demo account and sign out
 - Add, edit, finish and delete tasks
 - Due dates as `dd/mm/yyyy`, overdue tasks in red
 - Three priority levels
@@ -75,7 +79,6 @@ Both versions load the same `seed.json`, and the UI tests run against both.
 | Method | Path | What it does |
 | --- | --- | --- |
 | `GET` | `/api/account` | Who is signed in |
-| `POST` | `/api/account/register` | Creates an account and signs in |
 | `POST` | `/api/account/login` | Signs in |
 | `POST` | `/api/account/logout` | Signs out |
 | `GET` `POST` | `/api/tasks` | Lists or adds tasks |

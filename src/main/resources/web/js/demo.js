@@ -1,5 +1,5 @@
 import seed from '../data/seed.json' with {type: 'json'};
-import {accountSchema, taskSchema, checked as validateTask} from './validation.js';
+import {taskSchema, checked as validateTask} from './validation.js';
 
 const KEY = 'tasky';
 
@@ -34,7 +34,7 @@ const data = ({id, title, notes, due, priority, done}) => ({id, title, notes, du
 
 const checked = (task, currentDue = null) => validateTask(taskSchema(currentDue), task);
 
-const addUser = async (name, email, password) => {
+const addUser = async ({name, email, password}) => {
     const salt = crypto.randomUUID();
     const user = {id: db.nextId++, name, email, salt, password: await hash(password, salt)};
     db.users.push(user);
@@ -44,12 +44,6 @@ const addUser = async (name, email, password) => {
 const signIn = user => {
     db.session = user.id;
     return view(user);
-};
-
-const register = async form => {
-    const {name, email, password} = validateTask(accountSchema(true), form);
-    if (db.users.some(user => user.email === email)) fail(409, 'An account with this email already exists.');
-    return signIn(await addUser(name, email, password));
 };
 
 const login = async form => {
@@ -67,7 +61,6 @@ const create = task => {
 
 const routes = {
     'GET /account': () => ({demo: true, user: db.session ? view(current()) : null}),
-    'POST /account/register': register,
     'POST /account/login': login,
     'POST /account/logout': () => {
         db.session = null;
@@ -85,7 +78,7 @@ const open = async () => {
     if (db) return;
     db = {nextId: 1, session: null, users: [], tasks: []};
     const {account, tasks} = seed;
-    const user = await addUser(account.name, account.email, account.password);
+    const user = await addUser(account);
     for (const {dueIn, ...task} of tasks) db.tasks.push({id: db.nextId++, owner: user.id, ...checked(task), due: dueIn === undefined ? null : day(dueIn)});
 };
 

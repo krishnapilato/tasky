@@ -17,9 +17,9 @@ public record Seed(Account account, List<Entry> tasks) {
 
     public static void load() throws IOException {
         try (var file = Objects.requireNonNull(Seed.class.getResourceAsStream("/web/data/seed.json"), "seed.json file is missing.")) {
-            var seed = Routes.JSON.readValue(file, Seed.class);
-            var today = LocalDate.now(Routes.DEFAULT_ZONE);
-            var user = Store.addUser(seed.account().name(), seed.account().email(), Routes.hash(seed.account().password())).orElseThrow();
+            var seed = ApplicationJson.MAPPER.readValue(file, Seed.class);
+            var today = LocalDate.now(ZoneId.of("Europe/Rome"));
+            var user = Store.addUser(seed.account().name(), seed.account().email(), AccountService.hash(seed.account().password())).orElseThrow();
 
             seed.tasks().forEach(entry -> Store.addTask(user.id(), entry.on(today)));
             LoggerFactory.getLogger(Seed.class).info("Loaded the demo account {} with {} tasks", user.email(), seed.tasks().size());

@@ -33,7 +33,7 @@ public final class Store {
             );
             """;
 
-    private static final Jdbi DB = Jdbi.create(JdbcConnectionPool.create("jdbc:h2:mem:tasky;DB_CLOSE_DELAY=-1", "tasky", ""))
+    private static final Jdbi DB = Jdbi.create(Database.getInstance().dataSource())
             .registerRowMapper(ConstructorMapper.factory(User.class))
             .registerRowMapper(ConstructorMapper.factory(Task.class));
 

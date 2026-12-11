@@ -28,7 +28,6 @@ const request = async (method, path, body) => {
 
 export const api = {
     account: () => request('GET', '/account'),
-    register: form => request('POST', '/account/register', form),
     login: form => request('POST', '/account/login', form),
     logout: () => request('POST', '/account/logout'),
     tasks: () => request('GET', '/tasks'),

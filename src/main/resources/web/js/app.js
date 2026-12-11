@@ -1,5 +1,4 @@
 import Alpine from 'alpine';
-import seed from '../data/seed.json' with {type: 'json'};
 import {api, demo} from './api.js';
 import {reset} from './demo.js';
 import {today, formatDate, dateFromInput, taskSchema, accountSchema, validateForm, clearFieldError, clearFormErrors} from './validation.js';
@@ -17,7 +16,7 @@ const taskFrom = form => {
 };
 
 Alpine.data('tasky', () => ({
-    user: null, tasks: [], filter: 'open', registering: false, editing: null,
+    user: null, tasks: [], filter: 'open', editing: null,
     busy: false, ready: false, error: '', demo: false, confirmingDelete: false,
     get deleteLabel() { return this.confirmingDelete ? 'Confirm delete' : 'Delete'; },
     get shown() {
@@ -31,9 +30,6 @@ Alpine.data('tasky', () => ({
     get empty() { return EMPTY[this.filter]; },
     get hello() { return this.user ? `Hello, ${this.user.name.split(' ')[0]}` : 'Hello'; },
     get email() { return this.user?.email ?? ''; },
-    get authTitle() { return this.registering ? 'Create your account' : 'Sign in to Tasky'; },
-    get authSubmit() { return this.registering ? 'Create account' : 'Sign in'; },
-    get authSwitch() { return this.registering ? 'I already have an account' : 'Create an account'; },
     today, clearFieldError,
     count(filter) { return this.tasks.filter(FILTERS[filter]).length; },
     isLate(task) { return !task.done && task.due !== null && task.due < today(); },
@@ -70,20 +66,13 @@ Alpine.data('tasky', () => ({
         });
     },
     async authenticate(event) {
-        const form = validateForm(event.target, accountSchema(this.registering), Object.fromEntries(new FormData(event.target)));
+        const form = validateForm(event.target, accountSchema, Object.fromEntries(new FormData(event.target)));
         if (!form) return;
         await this.run(async () => {
-            await this.show(await (this.registering ? api.register(form) : api.login(form)));
+            await this.show(await api.login(form));
             event.target.reset();
         });
     },
-    switchAuth() {
-        this.registering = !this.registering;
-        this.error = '';
-        for (const field of this.$refs.account.querySelectorAll('[aria-invalid]')) clearFieldError({target: field});
-        this.$nextTick(() => this.$refs.account.elements[this.registering ? 'name' : 'email'].focus());
-    },
-    async tryDemo() { await this.run(async () => this.show(await api.login(seed.account))); },
     async logout() { await this.run(async () => { await api.logout(); await this.show(null); }); },
     async add(event) {
         const task = validateForm(event.target, taskSchema(), taskFrom(event.target));

@@ -25,21 +25,15 @@
         <div class="alert" id="auth-error" role="alert" :hidden="!error" x-text="error"></div>
         <button class="outline" id="retry" type="button" :hidden="ready" :disabled="busy" @click="start()">Try again</button>
         <fieldset :disabled="busy || !ready">
-            <div id="name-field" :hidden="!registering">
-                <label for="name">Name</label>
-                <input id="name" name="name" autocomplete="name" maxlength="80" :required="registering">
-            </div>
             <div>
                 <label for="email">Email</label>
                 <input id="email" name="email" type="email" autocomplete="email" maxlength="254" required>
             </div>
             <div>
                 <label for="password">Password</label>
-                <input id="password" name="password" type="password" :autocomplete="registering ? 'new-password' : 'current-password'" minlength="8" maxlength="1024" required>
+                <input id="password" name="password" type="password" autocomplete="current-password" minlength="8" maxlength="1024" required>
             </div>
             <button id="submit" x-text="authSubmit">Sign in</button>
-            <button class="outline secondary" id="try" type="button" @click="tryDemo()">Try the demo account</button>
-            <p>or <button class="btn-link" id="switch" type="button" @click="switchAuth()" x-text="authSwitch">Create an account</button></p>
         </fieldset>
     </form>
 </main>
